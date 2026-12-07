@@ -1,0 +1,1 @@
+var e=()=>document.documentElement.dataset.theme===`light`?`light`:`dark`,t=(t,n=e())=>t.replace(`{t}`,n);function n(e){document.addEventListener(`themechange`,t=>e(t.detail))}export{e as n,t as r,n as t};

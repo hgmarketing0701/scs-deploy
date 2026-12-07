@@ -1,0 +1,10 @@
+# scs.zneration.com (staging), run by cPanel's "Deploy HEAD Commit" in Git Version Control.
+# Copies site/, the built Astro site, into the subdomain's document root. It only copies over: nothing on the server
+# is deleted, so a file dropped from a build stays there until it is removed in File Manager. The deployment jail has
+# no rsync, hence /bin/cp. CONFIRM DEPLOYPATH against the Document Root cPanel showed when the subdomain was created;
+# a wrong path copies into a folder nothing serves.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/dshruico/public_html/scs.zneration.com
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -Rf site/. $DEPLOYPATH/

@@ -1,0 +1,8 @@
+# Shipped by every release (deploy/.htaccess in the source repo); edits made on the server are overwritten.
+ErrorDocument 404 /404.html
+
+# HTTPS only. Certificate checks under /.well-known/ stay reachable over plain HTTP.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
